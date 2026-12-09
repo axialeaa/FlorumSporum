@@ -1,66 +1,64 @@
-<h1 align=center>🌺 Hi there! Thank you for checking out Florum Sporum! 🌺</h1>
+<!--suppress HtmlDeprecatedAttribute -->
+<div align=center>
 
-<p align=center>
-  <!-- MODRINTH DOWNLOADS --->
-  <a href="https://modrinth.com/mod/florum-sporum/versions">
-    <img src="https://img.shields.io/modrinth/dt/florum-sporum?label=Modrinth Downloads&logo=modrinth&style=flat-square" alt="Modrinth Downloads">
-  </a>
-  <!-- MODRINTH FOLLOWERS --->
-  <a href="https://modrinth.com/mod/florum-sporum">
-    <img src="https://img.shields.io/modrinth/followers/florum-sporum?label=Modrinth Followers&logo=modrinth&style=flat-square" alt="Modrinth Followers">
-  </a>
-  <!-- GITHUB DOWNLOADS --->
-  <a href="https://github.com/axialeaa/FlorumSporum/releases">
-    <img src="https://img.shields.io/github/downloads/axialeaa/FlorumSporum/total?label=GitHub Downloads&logo=github&style=flat-square" alt="GitHub Downloads">
-  </a>
-  <!-- GITHUB STARS --->
-  <a href="https://github.com/axialeaa/FlorumSporum">
-    <img src="https://img.shields.io/github/stars/axialeaa/FlorumSporum?label=GitHub Stars&logo=github&style=flat-square" alt="GitHub Stars">
-  </a>
-  <br>
-  <!-- LICENSE --->
-  <a href="https://github.com/axialeaa/FlorumSporum/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/axialeaa/FlorumSporum?label=License&style=flat-square" alt="License">
-  </a>
-  <!-- VERSIONS --->
-  <img src="https://img.shields.io/modrinth/game-versions/florum-sporum?label=Versions&last=false&style=flat-square" alt="Versions">
-</p>
+![Juvenile spore blossom in a lush caves biome, watermark saying "Alexia"](https://raw.githubusercontent.com/axialeaa/Axialeaa-BrandingAssets/refs/heads/main/MODS/FlorumSporum/cover.png)
 
-![A recoiled spore blossom](https://cdn.modrinth.com/data/cached_images/ec4b21130aeaca5f01c55b86162790563b97df82.png)
+<!-- FAPI -->
+<a href=https://modrinth.com/mod/fabric-api>
+<img alt="fabric-api" height="64" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/requires/fabric-api_vector.svg">
+</a>
 
-**Florum Sporum** is a [Fabric][fabric] mod that attempts to breathe more life into spore blossoms, without undoing any of Mojang's work! Alongside adding 96 new blockstate property combinations to make spore blossoms feel more integrated into your Minecraft worlds, **Florum Sporum** finally adds a way to obtain these wonderful flowers renewably in a way that feels both natural and vanilla-like!
+<!-- GitHub -->
+<a href=https://github.com/axialeaa/FlorumSporum>
+<img alt="github" height="64" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg">
+</a>
 
-Check out [the wiki][wiki] for a more in-depth overview of **Florum Sporum**'s features!
+<!-- Gallery -->
+<a href=https://modrinth.com/mod/florum-sporum/gallery>
+<img alt="modrinth-gallery" height="64" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/modrinth-gallery_vector.svg">
+</a>
 
-<h2 align=center>📝 Getting Started 📝</h2>
+<!-- Ko-Fi -->
+<a href=https://ko-fi.com/axialeaa>
+  <img alt="kofi-singular" height="64" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/donate/kofi-singular_vector.svg">
+</a>
 
-- Make sure you're running a Fabric instance of the game. If you're playing from the vanilla launcher, follow the [Fabric installation guide][fabric-guide]. If you're playing from a third-party launcher like [Prism][prism], you'll need to follow their own instructions which you can often find on their respective websites. For example, [here][prism-guide] is Prism's guide to downloading mods.
-- If you're not using a third-party launcher with in-built mod installation, you'll need to download the latest version of **Florum Sporum** for your game version from the [GitHub releases][github-releases] page or on [Modrinth][modrinth-versions]. Drag the `.jar` file into your mods folder and launch the game!
+<!-- Discord -->
+<a href=https://discord.gg/hfVmpeQhe8>
+  <img alt="discord-singular" height="64" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/social/discord-singular_vector.svg">
+</a>
 
-> [!IMPORTANT]
-> **Florum Sporum** requires [Fabric API][fabric-api]. Without it, the game will fail to start!
+# 📝 Features
 
-<h2 align=center><i>An old traveller left something behind...</i></h2>
+</div>
+<div align=left>
 
-<p align=center>
-  <img width="50%" src="https://github.com/axialeaa/FlorumSporum/assets/116074698/c7ea49f6-d231-4203-b810-465d6e2358f3" alt="Flora: Spore Blossom
-      This is a most fascinating species. Despite each living in solitude on the ceilings of Lush Caves, they can be found in staggering abundance across the ecosystem, suggesting their survival strategy is effective. Possible symbiotic relationship with moss? These flowers let off distinctive spores, perhaps aiding the growth of the surrounding environment. In addition, fully-grown specimens produce a shower-like stream of spores underneath themselves. This may in effect assist ground-anchored species, though this is not confirmed. Much like the native Big Dripleaf plants, Spore Blossoms possess an innate touch sensitivity, furling their petals immediately upon contact. This is best assumed to be a method of self-preservation against predators, or indeed anything willing to obstruct its part to play in the panoply of underground flora.">
-</p>
+- Spore Blossoms can anchor to any supporting surface, including on walls and floors.
+- Spore Blossoms have 4 growth stages. They slowly grow when anchored to a Moss Block, 
+  but can be forcefully accelerated with Bone Meal.
+  - Using Bone Meal on the final growth stage drops a new one.
+- Just like Big Dripleaves, Spore Blossom petals recoil when an entity comes into contact
+  with them. After some time, they will begin to unfurl.
+- Spore particles have more advanced restrictions for being emitted: they must have an
+  unblocked line-of-sight to the Spore Blossom itself.
+- Spore Blossoms can be crafted into Pink Dye, or cut on a cutting board in [Farmer's Delight](https://modrinth.com/mod/farmers-delight-refabricated).
+- Spore Blossoms can be reduplicated using Bone Meal at their final growth stage.
 
-<h2 align=center>🤗 Support Me! 🤗</h2>
+</div>
+<div align=center>
 
-Modding takes a lot of work, so if you're enjoying what I'm doing and wish to show your gratitude, you *have the option* to give me a tip over on Ko-fi. It's entirely up to you. I would appreciate it massively!
+## 🎨 Customization
 
-<p align=center>
-  <a href='https://ko-fi.com/P5P81B1BAS' target='_blank'><img height='120' style='border:10px;height:120px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com'/></a>
-</p>
+There are a number of gamerules for you to use to make your playthroughs just as you'd like
+them to be! They each must be prefixed with the namespace `florum-sporum` in commands.
 
-[wiki]: https://github.com/axialeaa/FlorumSporum/wiki/Features
-[fabric]: https://fabricmc.net
-[fabric-installer]: https://fabricmc.net/use/installer
-[fabric-guide]: https://docs.fabricmc.net/players/installing-fabric
-[fabric-api]: https://modrinth.com/mod/fabric-api
-[prism]: https://prismlauncher.org
-[prism-guide]: https://prismlauncher.org/wiki/getting-started/download-mods
-[modrinth-versions]: https://modrinth.com/mod/florum-sporum/versions
-[github-releases]: https://github.com/axialeaa/FlorumSporum/releases
+|          Registry Identifier          | Description                                                                                                                                                           | Default Value | Value Bounds |
+|:-------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------:|:------------:|
+| `spore_blossom_entity_check_interval` | Spore blossom unfurling time after entity leaves. Time (in ticks) from when an entity stops touching the spore blossom, to when it begins unfurling.                  |      60       |    1...∞     |                                                 
+|     `spore_blossom_growth_chance`     | Spore blossom growth chance per random-tick. Requires support from a block in tag `#florum-sporum:spore_blossom_can_grow_on`. Set to 0 to disable random-tick growth. |      0.1      |  0.0...1.0   |                                                                  
+|    `spore_blossom_unfurl_interval`    | Time between spore blossom unfurling stages. Time (in ticks) between each of the 4 unfurling stages.                                                                  |      10       |    1...∞     |
+|      `spore_particle_raycasting`      | Spore particles require unblocked raycast. Spores will only be emitted from the spore blossom if the path outward from the spore blossom is completely unblocked.     |     true      | true, false  |
+
+<img src="https://raw.githubusercontent.com/axialeaa/Axialeaa-BrandingAssets/refs/heads/main/MODS/no%20ai.png" width="20%" alt="Proudly 100% Human"/>
+
+</div>

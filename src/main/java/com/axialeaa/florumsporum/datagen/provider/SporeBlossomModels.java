@@ -1,9 +1,9 @@
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
 import com.axialeaa.florumsporum.FlorumSporum;
-import com.axialeaa.florumsporum.block.property.Openness;
+import com.axialeaa.florumsporum.util.block.Openness;
 
-import com.axialeaa.florumsporum.block.property.SporeBlossomProperties;
+import com.axialeaa.florumsporum.util.block.SporeBlossomProperties;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -14,7 +14,6 @@ import java.util.Optional;
 
 public final class SporeBlossomModels {
 
-    private static final String TEMPLATE_PATH = "template_spore_blossom";
     private static final TextureSlot FLOWER_TEXTURE_KEY = TextureSlot.create("flower");
 
     private static final int IDENTIFIER_COUNT = SporeBlossomProperties.GROWTH_STAGE_COUNT * Openness.values().length;
@@ -42,20 +41,19 @@ public final class SporeBlossomModels {
     }
 
     private static Identifier upload(BlockModelGenerators generators, int age, Openness openness) {
-        ModelTemplate model = template(openness);
+        ModelTemplate template = template(openness);
+        TextureMapping mapping = new TextureMapping().put(FLOWER_TEXTURE_KEY, getMaterial(age));
 
-        Identifier classicId = TextureMapping.getBlockTexture(Blocks.SPORE_BLOSSOM).sprite(); // returns minecraft:block/spore_blossom
-        String texturePath = "spore_blossom_stage_" + age;
-
-        Identifier textureId = age == SporeBlossomProperties.MAX_AGE ? classicId : getPrefixedBlockId(texturePath);
-        TextureMapping textureMap = new TextureMapping().put(FLOWER_TEXTURE_KEY, new Material(textureId));
-
-        return model.create(getPrefixedBlockId(openness.getSerializedName() + "/stage_" + age), textureMap, generators.modelOutput);
+        return template.create(
+			getPrefixedBlockId(openness.getSerializedName() + "/stage_" + age),
+			mapping,
+			generators.modelOutput
+		);
     }
 
     private static ModelTemplate template(Openness openness) {
         String suffix = '_' + openness.getSerializedName();
-        Identifier id = getPrefixedBlockId(TEMPLATE_PATH + suffix);
+        Identifier id = getPrefixedBlockId("template_spore_blossom" + suffix);
 
         return new ModelTemplate(Optional.of(id), Optional.of(suffix), FLOWER_TEXTURE_KEY);
     }
@@ -63,5 +61,12 @@ public final class SporeBlossomModels {
     private static Identifier getPrefixedBlockId(String path) {
         return FlorumSporum.id(path).withPrefix("block/");
     }
+
+	private static Material getMaterial(int age) {
+		if (age == SporeBlossomProperties.MAX_AGE)
+			return TextureMapping.getBlockTexture(Blocks.SPORE_BLOSSOM);
+
+		return new Material(getPrefixedBlockId("spore_blossom_stage_" + age));
+	}
 
 }

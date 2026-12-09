@@ -1,4 +1,4 @@
-package com.axialeaa.florumsporum.data.registry;
+package com.axialeaa.florumsporum.registry;
 
 import com.axialeaa.florumsporum.FlorumSporum;
 import net.minecraft.core.Registry;

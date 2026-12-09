@@ -1,6 +1,6 @@
 package com.axialeaa.florumsporum.mixin.particle;
 
-import com.axialeaa.florumsporum.particle.FragileParticle;
+import com.axialeaa.florumsporum.duck.FragileParticle;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.particle.SuspendedParticle;
 import net.minecraft.world.phys.AABB;

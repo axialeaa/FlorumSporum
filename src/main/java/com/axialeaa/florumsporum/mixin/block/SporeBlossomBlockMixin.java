@@ -1,10 +1,10 @@
 package com.axialeaa.florumsporum.mixin.block;
 
-import com.axialeaa.florumsporum.block.SporeBlossomBehaviour;
-import com.axialeaa.florumsporum.data.registry.ModTags;
-import com.axialeaa.florumsporum.data.registry.ModGameRules;
-import com.axialeaa.florumsporum.block.property.Openness;
-import com.axialeaa.florumsporum.particle.RaycastedSporeArea;
+import com.axialeaa.florumsporum.util.block.SporeBlossomUtils;
+import com.axialeaa.florumsporum.registry.ModTags;
+import com.axialeaa.florumsporum.registry.ModGameRules;
+import com.axialeaa.florumsporum.util.block.Openness;
+import com.axialeaa.florumsporum.util.particle.SporeParticleUtils;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
@@ -16,7 +16,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -49,14 +48,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Map;
 
-import static com.axialeaa.florumsporum.block.property.SporeBlossomProperties.*;
+import static com.axialeaa.florumsporum.util.block.SporeBlossomProperties.*;
 
 @SuppressWarnings({ "UnresolvedMixinReference", "MixinAnnotationTarget" })
 @Mixin(value = SporeBlossomBlock.class, priority = 1500)
 public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements BonemealableBlock {
 
     @Shadow @Final private static VoxelShape SHAPE;
-    @Unique private static final Map<Direction, VoxelShape> VOXEL_SHAPE_MAP = SporeBlossomBehaviour.getShapeMap(SHAPE);
+    @Unique private static final Map<Direction, VoxelShape> VOXEL_SHAPE_MAP = SporeBlossomUtils.getShapeMap(SHAPE);
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void registerDefaultState(BlockBehaviour.Properties properties, CallbackInfo ci) {
@@ -69,16 +68,14 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
 
     @WrapWithCondition(method = "animateTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V", ordinal = 0))
     private boolean shouldAddShowerParticles(Level instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, @Local(argsOnly = true, name = "state") BlockState state) {
-        return SporeBlossomBehaviour.canShower(state);
+        return SporeBlossomUtils.canShower(state);
     }
 
     @ModifyConstant(method = "animateTick", constant = @Constant(intValue = 14))
-    public int addSporeArea(int original, BlockState state, Level level, BlockPos pos, RandomSource random) {
+    public int emitSporesWithCount(int original, BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!isClosed(state)) {
-            RaycastedSporeArea sporeArea = new RaycastedSporeArea(state, pos);
-            int count = Mth.lerpInt((float) getAge(state) / MAX_AGE, 0, original);
-
-            sporeArea.addClientParticles(level, random, count);
+			int count = (int) (getAgeProgress(state) * original);
+	        SporeParticleUtils.emitSporesInBox(level, state, pos, random, count);
         }
 
         return 0;
@@ -113,7 +110,7 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
     @WrapMethod(method = "performBonemeal")
     private void wrapPerformBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source, Operation<Void> original) {
         original.call(level, random, pos, state, source);
-        SporeBlossomBehaviour.onFertilized(level, pos, state);
+        SporeBlossomUtils.onFertilized(level, pos, state);
     }
 
     @Override
@@ -121,7 +118,7 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
         super.setPlacedByImpl(level, pos, state, by, itemStack, original);
 
         if (level instanceof ServerLevel serverLevel)
-            serverLevel.setBlock(pos, SporeBlossomBehaviour.open(state), Block.UPDATE_CLIENTS);
+            serverLevel.setBlock(pos, SporeBlossomUtils.open(state), Block.UPDATE_CLIENTS);
     }
 
     @Override
@@ -129,7 +126,7 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
         super.entityInsideImpl(state, level, pos, entity, effectApplier, isPrecise, original);
 
         if (level instanceof ServerLevel serverLevel && !serverLevel.hasNeighborSignal(pos) && !isClosed(state)) {
-            serverLevel.setBlockAndUpdate(pos, SporeBlossomBehaviour.recoilNoisily(serverLevel, pos, state));
+            serverLevel.setBlockAndUpdate(pos, SporeBlossomUtils.recoilNoisily(serverLevel, pos, state));
             serverLevel.scheduleTick(pos, this.asBlock(), serverLevel.getGameRules().get(ModGameRules.ENTITY_CHECK_INTERVAL));
         }
     }
@@ -141,19 +138,20 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
         if (!(level instanceof ServerLevel serverLevel) || isFullyOpen(state))
             return;
 
-        if (serverLevel.hasNeighborSignal(pos) || SporeBlossomBehaviour.isInvalid(state))
-            serverLevel.setBlockAndUpdate(pos, SporeBlossomBehaviour.openNoisily(serverLevel, pos, state));
+        if (serverLevel.hasNeighborSignal(pos) || SporeBlossomUtils.isInvalid(state))
+            serverLevel.setBlockAndUpdate(pos, SporeBlossomUtils.openNoisily(serverLevel, pos, state));
     }
 
     @Override
     public void tickImpl(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, Operation<Void> original) {
         GameRules gameRules = level.getGameRules();
 
-        if (SporeBlossomBehaviour.hasEntityAt(level, pos))
-            level.scheduleTick(pos, this.asBlock(), gameRules.get(ModGameRules.ENTITY_CHECK_INTERVAL));
-        else if (!isFullyOpen(state)) {
-            level.setBlockAndUpdate(pos, SporeBlossomBehaviour.unfurlNoisily(level, pos, state));
-            level.scheduleTick(pos, this.asBlock(), gameRules.get(ModGameRules.SPORE_BLOSSOM_UNFURL_INTERVAL));
+        if (SporeBlossomUtils.hasEntityAt(level, pos)) {
+			level.scheduleTick(pos, this.asBlock(), gameRules.get(ModGameRules.ENTITY_CHECK_INTERVAL));
+		}
+		else if (!isFullyOpen(state)) {
+            level.setBlockAndUpdate(pos, SporeBlossomUtils.unfurlNoisily(level, pos, state));
+            level.scheduleTick(pos, this.asBlock(), gameRules.get(ModGameRules.UNFURL_INTERVAL));
         }
 
         super.tickImpl(state, level, pos, random, original);
@@ -163,16 +161,18 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
     public @Nullable BlockState getStateForPlacementImpl(BlockPlaceContext context, Operation<BlockState> original) {
         BlockState blockState = super.getStateForPlacementImpl(context, original);
 
-        if (blockState == null)
-            return null;
+		if (blockState != null) {
+			blockState = blockState
+				.setValue(FACING, context.getClickedFace())
+				.setValue(AGE, 0)
+				.setValue(OPENNESS, Openness.CLOSED);
 
-        blockState = this.defaultBlockState()
-            .setValue(FACING, context.getClickedFace())
-            .setValue(AGE, 0)
-            .setValue(OPENNESS, Openness.CLOSED);
+			if (blockState.canSurvive(context.getLevel(), context.getClickedPos()))
+				return blockState;
+		}
 
-        return blockState.canSurvive(context.getLevel(), context.getClickedPos()) ? blockState : null;
-    }
+		return null;
+	}
 
     @Override
     public boolean isRandomlyTickingImpl(BlockState state, Operation<Boolean> original) {
@@ -182,7 +182,7 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
     @Override
     public void randomTickImpl(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, Operation<Void> original) {
         super.randomTickImpl(state, level, pos, random, original);
-        double chance = level.getGameRules().get(ModGameRules.SPORE_BLOSSOM_GROWTH_CHANCE);
+        double chance = level.getGameRules().get(ModGameRules.GROWTH_CHANCE);
 
         if (chance == 0 || random.nextDouble() > chance)
             return;
@@ -191,7 +191,7 @@ public abstract class SporeBlossomBlockMixin extends BlockImplMixin implements B
         BlockState supportState = level.getBlockState(pos.relative(support));
 
         if (supportState.is(ModTags.Blocks.SPORE_BLOSSOM_CAN_GROW_ON))
-            level.setBlockAndUpdate(pos, SporeBlossomBehaviour.advanceAge(level, pos, state));
+            level.setBlockAndUpdate(pos, SporeBlossomUtils.advanceAge(level, pos, state));
     }
 
     @Override

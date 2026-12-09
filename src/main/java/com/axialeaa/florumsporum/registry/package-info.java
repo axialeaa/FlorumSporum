@@ -1,4 +1,4 @@
 @NullMarked
-package com.axialeaa.florumsporum.data.registry;
+package com.axialeaa.florumsporum.registry;
 
 import org.jspecify.annotations.NullMarked;

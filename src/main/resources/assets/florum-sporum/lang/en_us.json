@@ -1,8 +1,13 @@
 {
     "gamerule.category.florum-sporum.main": "Florum Sporum",
-    "gamerule.florum-sporum.spore_blossom_entity_check_interval": "Time from entity leave to spore blossom unfurling",
-    "gamerule.florum-sporum.spore_blossom_growth_chance": "Spore blossom growth chance per random tick",
+    "gamerule.florum-sporum.spore_blossom_entity_check_interval": "Spore blossom unfurling time after entity leaves",
+    "gamerule.florum-sporum.spore_blossom_entity_check_interval.description": "Time (in ticks) from when an entity stops touching the spore blossom, to when it begins unfurling.",
+    "gamerule.florum-sporum.spore_blossom_growth_chance": "Spore blossom growth chance per random-tick",
+    "gamerule.florum-sporum.spore_blossom_growth_chance.description": "Requires support from a block in tag #florum-sporum:spore_blossom_can_grow_on. Set to 0 to disable random-tick growth.",
     "gamerule.florum-sporum.spore_blossom_unfurl_interval": "Time between spore blossom unfurling stages",
+    "gamerule.florum-sporum.spore_blossom_unfurl_interval.description": "Time (in ticks) between each of the 4 unfurling stages.",
+    "gamerule.florum-sporum.spore_particle_raycasting": "Spore particles require unblocked raycast",
+    "gamerule.florum-sporum.spore_particle_raycasting.description": "Spores will only be emitted from the spore blossom if the path outward from the spore blossom is completely unblocked.",
     "subtitles.block.spore_blossom.close": "Spore blossom recoils",
     "subtitles.block.spore_blossom.open": "Spore blossom unfurls"
 }

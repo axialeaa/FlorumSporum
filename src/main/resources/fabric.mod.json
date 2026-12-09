@@ -47,7 +47,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-datagen": [
-			"com.axialeaa.florumsporum.data.FlorumSporumDataGenerator"
+			"com.axialeaa.florumsporum.datagen.FlorumSporumDataGenerator"
 		],
 		"main": [
 			"com.axialeaa.florumsporum.FlorumSporum"

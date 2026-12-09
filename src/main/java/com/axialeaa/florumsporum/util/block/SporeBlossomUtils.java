@@ -1,7 +1,6 @@
-package com.axialeaa.florumsporum.block;
+package com.axialeaa.florumsporum.util.block;
 
-import com.axialeaa.florumsporum.block.property.Openness;
-import com.axialeaa.florumsporum.data.registry.ModSoundEvents;
+import com.axialeaa.florumsporum.registry.ModSoundEvents;
 import com.mojang.math.OctahedralGroup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,19 +23,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.List;
 import java.util.Map;
 
-import static com.axialeaa.florumsporum.block.property.SporeBlossomProperties.*;
+import static com.axialeaa.florumsporum.util.block.SporeBlossomProperties.*;
 
-public class SporeBlossomBehaviour {
+public final class SporeBlossomUtils {
 
-    // transforms downShape into "north shape", necessary for map ordering
+	private SporeBlossomUtils() {}
+
+	// transforms downShape into "north shape", necessary for map ordering
     public static Map<Direction, VoxelShape> getShapeMap(VoxelShape downShape) {
         return Shapes.rotateAll(downShape, OctahedralGroup.BLOCK_ROT_X_270, new Vec3(0.5, 0.5, 0.5));
     }
 
-    /**
-     * @param state The spore blossom block state.
-     * @return true if {@code state} is "invalid" and should be resolved as soon as a neighbor update is given.
-     */
     public static boolean isInvalid(BlockState state) {
         return getOpenness(state).ordinal() > getAge(state);
     }
@@ -50,9 +47,12 @@ public class SporeBlossomBehaviour {
     }
 
     public static void onFertilized(ServerLevel level, BlockPos pos, BlockState state) {
-        if (isMaxAge(state))
-            Block.popResource(level, pos, Items.SPORE_BLOSSOM.getDefaultInstance());
-        else level.setBlockAndUpdate(pos, advanceAge(level, pos, state));
+        if (isMaxAge(state)) {
+			Block.popResource(level, pos, Items.SPORE_BLOSSOM.getDefaultInstance());
+		}
+		else {
+			level.setBlockAndUpdate(pos, advanceAge(level, pos, state));
+		}
     }
 
     public static BlockState recoil(BlockState state) {
@@ -67,7 +67,7 @@ public class SporeBlossomBehaviour {
     }
 
     public static BlockState open(BlockState state) {
-        return state.setValue(OPENNESS, Openness.values()[getAge(state)]);
+        return state.setValue(OPENNESS, Openness.maxForAge(state));
     }
 
     public static BlockState openNoisily(ServerLevel level, BlockPos pos, BlockState state) {
@@ -88,11 +88,6 @@ public class SporeBlossomBehaviour {
         return unfurl(state);
     }
 
-    /**
-     * @param level The level the spore blossom is in.
-     * @param pos The position of the spore blossom.
-     * @return true if there is at least 1 entity collision box intersects with {@code pos}.
-     */
     public static boolean hasEntityAt(ServerLevel level, BlockPos pos) {
         AABB box = new AABB(pos);
         List<Entity> entities = level.getEntitiesOfClass(Entity.class, box, EntitySelector.NO_SPECTATORS);
@@ -100,7 +95,7 @@ public class SporeBlossomBehaviour {
         return !entities.isEmpty();
     }
 
-    public static MapColor getMapColor(BlockState state) {
+    public static MapColor mapColor(BlockState state) {
         return getFacing(state) == Direction.DOWN ? MapColor.PLANT : MapColor.COLOR_PINK;
     }
 

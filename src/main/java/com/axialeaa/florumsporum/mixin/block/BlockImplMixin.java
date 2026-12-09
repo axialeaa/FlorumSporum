@@ -17,9 +17,7 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(Block.class)
 public abstract class BlockImplMixin extends BlockBehaviourImplMixin {
 
-    @Shadow public abstract BlockState defaultBlockState();
     @Shadow protected abstract void registerDefaultState(BlockState state);
-
     @Shadow public abstract StateDefinition<Block, BlockState> getStateDefinition();
 
     @WrapMethod(method = "createBlockStateDefinition")

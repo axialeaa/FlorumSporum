@@ -1,4 +1,4 @@
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
 import com.axialeaa.florumsporum.FlorumSporum;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;

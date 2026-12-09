@@ -1,4 +1,4 @@
 @NullMarked
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
 import org.jspecify.annotations.NullMarked;

@@ -1,6 +1,6 @@
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
-import com.axialeaa.florumsporum.data.registry.ModTags;
+import com.axialeaa.florumsporum.registry.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;

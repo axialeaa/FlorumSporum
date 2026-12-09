@@ -1,7 +1,7 @@
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
-import com.axialeaa.florumsporum.block.SporeBlossomBehaviour;
-import com.axialeaa.florumsporum.block.property.SporeBlossomProperties;
+import com.axialeaa.florumsporum.util.block.SporeBlossomUtils;
+import com.axialeaa.florumsporum.util.block.SporeBlossomProperties;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -26,7 +26,7 @@ public class FlorumSporumFeatureProvider extends FabricDynamicRegistryProvider {
 
 		for (int i = 0; i <= SporeBlossomProperties.MAX_AGE; i++) {
 			BlockState blockState = Blocks.SPORE_BLOSSOM.defaultBlockState().setValue(SporeBlossomProperties.AGE, i);
-			builder.add(SporeBlossomBehaviour.open(blockState), i == 0 ? 3 : 1);
+			builder.add(SporeBlossomUtils.open(blockState));
 		}
 
 		entries.add(CaveFeatures.SPORE_BLOSSOM, new SimpleBlockFeature(new WeightedStateProvider(builder.build())));

@@ -1,6 +1,6 @@
-package com.axialeaa.florumsporum.data;
+package com.axialeaa.florumsporum.datagen;
 
-import com.axialeaa.florumsporum.data.provider.*;
+import com.axialeaa.florumsporum.datagen.provider.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 

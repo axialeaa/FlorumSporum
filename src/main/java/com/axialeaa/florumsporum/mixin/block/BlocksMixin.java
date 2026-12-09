@@ -1,6 +1,6 @@
 package com.axialeaa.florumsporum.mixin.block;
 
-import com.axialeaa.florumsporum.block.SporeBlossomBehaviour;
+import com.axialeaa.florumsporum.util.block.SporeBlossomUtils;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -14,7 +14,7 @@ public class BlocksMixin {
 
     @ModifyExpressionValue(method = "<clinit>", slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/references/BlockItemIds;SPORE_BLOSSOM:Lnet/minecraft/references/BlockItemId;", opcode = Opcodes.GETSTATIC)), at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;mapColor(Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;", ordinal = 0))
     private static BlockBehaviour.Properties modifySettings(BlockBehaviour.Properties original) {
-        return original.mapColor(SporeBlossomBehaviour::getMapColor);
+        return original.mapColor(SporeBlossomUtils::mapColor);
     }
 
 }

@@ -1,6 +1,6 @@
-package com.axialeaa.florumsporum.data.provider;
+package com.axialeaa.florumsporum.datagen.provider;
 
-import com.axialeaa.florumsporum.data.registry.ModSoundEvents;
+import com.axialeaa.florumsporum.registry.ModSoundEvents;
 import net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider;
 import net.minecraft.core.HolderLookup;

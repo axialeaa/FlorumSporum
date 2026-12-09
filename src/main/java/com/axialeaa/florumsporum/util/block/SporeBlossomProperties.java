@@ -1,4 +1,4 @@
-package com.axialeaa.florumsporum.block.property;
+package com.axialeaa.florumsporum.util.block;
 
 
 import net.minecraft.core.Direction;
@@ -7,18 +7,24 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-public class SporeBlossomProperties {
+public final class SporeBlossomProperties {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final EnumProperty<Openness> OPENNESS = EnumProperty.create("openness", Openness.class);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
-    public static final int MAX_AGE = 3;
+    public static final int MAX_AGE = BlockStateProperties.MAX_AGE_3;
     public static final int GROWTH_STAGE_COUNT = MAX_AGE + 1;
 
-    public static int getAge(BlockState state) {
+	private SporeBlossomProperties() {}
+
+	public static int getAge(BlockState state) {
         return state.getValue(AGE);
     }
+
+	public static float getAgeProgress(BlockState state) {
+		return (float) getAge(state) / MAX_AGE;
+	}
 
     public static Direction getFacing(BlockState state) {
         return state.getValue(FACING);
